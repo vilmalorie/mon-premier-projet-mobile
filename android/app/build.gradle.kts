@@ -5,23 +5,29 @@ plugins {
 }
 
 android {
-    namespace = "com.example.activite21"
+    ndkVersion = "28.2.13676358"
+    namespace = "com.example.gestionredacteur"
     compileSdk = flutter.compileSdkVersion
     
-    // AJOUTEZ CETTE LIGNE ICI :
-    ndkVersion = "25.1.8937393"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
 
-    // ... reste du fichier ...
-}
+        buildTypes {
+        getByName("debug") {
+            packaging {
+                jniLibs {
+                    keepDebugSymbols.add("**/*.so")
+                }
+            }
+        }
+    }
+    }
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.activite1"
+        applicationId = "com.example.gestionredacteur"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
